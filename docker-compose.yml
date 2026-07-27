@@ -1,0 +1,22 @@
+services:
+  xray:
+    image: ghcr.io/xtls/xray-core:latest
+    container_name: peakx-xray
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./generated/server/xray.json:/usr/local/etc/xray/config.json:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+      - ./certs:/etc/proxy-accelerator/certs:ro
+    command: ["run", "-config", "/usr/local/etc/xray/config.json"]
+
+  hysteria:
+    image: tobyxdd/hysteria:latest
+    container_name: peakx-hysteria
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./generated/server/hysteria.yaml:/etc/hysteria.yaml:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+      - ./certs:/etc/proxy-accelerator/certs:ro
+    command: ["server", "-c", "/etc/hysteria.yaml"]

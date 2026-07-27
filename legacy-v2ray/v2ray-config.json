@@ -1,0 +1,45 @@
+{
+  "log": {
+    "loglevel": "warning"
+  },
+  "inbounds": [
+    {
+      "listen": "0.0.0.0",
+      "port": 443,
+      "protocol": "vmess",
+      "settings": {
+        "clients": [
+          {
+            "id": "bb900cea-bf63-4118-8737-dc1532569cb8",
+            "alterId": 0
+          },
+          {
+            "id": "bb900cea-bf63-4118-8737-dc1532569cb8",
+            "alterId": 0
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "certificates": [
+            {
+              "certificateFile": "/etc/v2ray/certs/fullchain.pem",
+              "keyFile": "/etc/v2ray/certs/privkey.pem"
+            }
+          ]
+        },
+        "wsSettings": {
+          "path": "/api/v1/stream"
+        }
+      }
+    }
+  ],
+  "outbounds": [
+    {
+      "protocol": "freedom",
+      "settings": {}
+    }
+  ]
+}

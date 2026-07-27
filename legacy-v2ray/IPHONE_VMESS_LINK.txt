@@ -1,0 +1,62 @@
+# VMess Link for iPhone (SECURE)
+
+Copy this entire link and import it into your V2Ray app:
+
+vmess://eyJ2IjoiMiIsInBzIjoiUGVha1ggUHJveHkgKFNlY3VyZSkiLCJhZGQiOiJwLnBlYWt4LmRwZG5zLm9yZyIsInBvcnQiOiI0NDMiLCJpZCI6ImJiOTAwY2VhLWJmNjMtNDExOC04NzM3LWRjMTUzMjU2OWNiOCIsImFpZCI6IjAiLCJuZXQiOiJ3cyIsInR5cGUiOiJub25lIiwiaG9zdCI6InAucGVha3guZHBkbnMub3JnIiwicGF0aCI6Ii9hcGkvdjEvc3RyZWFtIiwidGxzIjoidGxzIiwic25pIjoicC5wZWFreC5kcGRucy5vcmciLCJhbGxvd0luc2VjdXJlIjpmYWxzZX0=
+
+## How to Import:
+
+### Method 1: Copy and Paste
+1. Copy the vmess:// link above (the entire line)
+2. Open V2Box
+3. Tap "+" button
+4. Select "Import from Clipboard" or "从剪贴板导入"
+5. The configuration should auto-fill correctly
+
+### Method 2: Manual Check
+If import doesn't work, manually verify these settings in V2Box:
+
+```
+Type: VMess
+Address: p.peakx.dpdns.org
+Port: 443
+UUID: bb900cea-bf63-4118-8737-dc1532569cb8
+AlterID: 0
+Security: auto
+
+Transport Settings:
+  Network: ws (WebSocket) ← MUST BE "ws"
+  Path: /api/v1/stream ← MUST have leading slash
+  Host: p.peakx.dpdns.org
+
+TLS Settings:
+  TLS: ON ← MUST be enabled
+  Server Name: p.peakx.dpdns.org
+  Allow Insecure: OFF ← Now we have valid SSL!
+```
+
+## The Error You're Seeing
+
+The error "client offered only unsupported versions: [302 301]" means:
+- Your app is trying to use TLS 1.1 or 1.0 (old versions)
+- This happens when the app is NOT using WebSocket properly
+- It's connecting directly to port 443 instead of using the WebSocket path
+
+## Fix:
+
+The issue is that V2Box is NOT configured for WebSocket. You MUST have:
+1. Network = "ws" (not tcp, not kcp)
+2. Path = "/api/v1/stream"
+
+If V2Box doesn't show these options clearly, I recommend:
+- Try **Streisand** (free, better UI)
+- Or buy **Shadowrocket** ($2.99, most reliable)
+
+## Alternative Apps:
+
+If V2Box keeps failing, try these free alternatives:
+1. **Streisand** - Free, good WebSocket support
+2. **Shadowlink** - Free alternative
+3. **Shadowrocket** - $2.99, best option (worth it!)
+
+The error shows your iPhone IS reaching the server (IP 198.235.24.214), but it's not using the correct protocol.

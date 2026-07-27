@@ -1,0 +1,8 @@
+.env
+.qoder
+.vscode
+generated/
+*.bak
+*.tmp
+certs/*.pem
+
